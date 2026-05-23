@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Context: WealthGraph (netW)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-inc, monospace;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background-color: #1a1a1a;
+            padding: 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+        h1 { color: #4db8ff; border-bottom: 2px solid #333; padding-bottom: 10px; }
+        h2 { color: #80ffdb; margin-top: 30px; }
+        .tree-node { margin-left: 20px; border-left: 1px solid #444; padding-left: 15px; }
+        details { margin-bottom: 5px; }
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: #ffcc00;
+            outline: none;
+        }
+        summary:hover { color: #fff; }
+        .description {
+            color: #b0b0b0;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .class-info {
+            color: #d199ff;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+        .tag {
+            display: inline-block;
+            background: #333;
+            border-radius: 3px;
+            padding: 2px 6px;
+            font-size: 0.8em;
+            margin-right: 5px;
+            color: #aaa;
+        }
+        .tech-stack { color: #80ffdb; font-weight: bold; }
+        .importance-high { border-left: 3px solid #ff4d4d; padding-left: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>Project Context: WealthGraph (netW)</h1>
+    <p><strong>Purpose:</strong> A plugin-based Personal Wealth Management System for tracking net worth via periodic snapshots.</p>
+    <p><strong>Tech Stack:</strong> <span class="tech-stack">Python, FastAPI, SQLModel, SQLAlchemy, Alembic, APScheduler, yfinance</span></p>
+
+    <details open>
+        <summary>📁 ROOT</summary>
+        <div class="tree-node">
+            
+            <!-- APP DIRECTORY -->
+            <details>
+                <summary>📁 app/</summary>
+                <div class="tree-node">
+                    <span class="description">Core application logic and services.</span>
+                    
+                    <details>
+                        <summary>📄 main.py</summary>
+                        <div class="description">Application entry point. Configures CORS, initializes Database, Registry, and Scheduler.</div>
+                    </details>
+
+                    <details>
+                        <summary>📁 api/</summary>
+                        <div class="tree-node">
+                            <span class="description">FastAPI Routers for external interfacing.</span>
+                            <details><summary>📄 auth_router.py</summary><span class="description">Handles authentication endpoints (login/register).</span></details>
+                            <details><summary>📄 asset_router.py</summary><span class="description">Endpoints for CRUD operations on Assets.</span></details>
+                            <details><summary>📄 snapshot_router.py</summary><span class="description">Endpoints for viewing historical snapshots and charts.</span></details>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>📁 auth/</summary>
+                        <div class="tree-node">
+                            <span class="description">Security and Authentication logic.</span>
+                            <details><summary>📄 security.py</summary><span class="description">Password hashing and JWT token generation.</span></details>
+                        </div>
+                    </details>
+
+                    <details class="importance-high">
+                        <summary>📁 services/</summary>
+                        <div class="tree-node">
+                            <span class="description">Business logic orchestrators.</span>
+                            
+                            <details>
+                                <summary>📄 snapshot_service.py</summary>
+                                <span class="class-info">[God Node]</span>
+                                <div class="description">The core engine. Iterates user assets, triggers module calculations, converts currencies, and persists snapshots/details.</div>
+                            </details>
+
+                            <details>
+                                <summary>📄 registry.py</summary>
+                                <span class="class-info">[ModuleRegistry]</span>
+                                <div class="description">Handles dynamic discovery of Asset Modules by scanning 'app/modules/'.</div>
+                            </details>
+
+                            <details>
+                                <summary>📄 currency_conversion.py</summary>
+                                <span class="class-info">[CurrencyConversionService]</span>
+                                <div class="description">Integrates with Frankfurter API to handle cross-currency asset valuation.</div>
+                            </details>
+
+                            <details>
+                                <summary>📄 scheduler.py</summary>
+                                <span class="class-info">[APScheduler Setup]</span>
+                                <div class="description">Manages periodic background tasks like the daily net worth snapshot job.</div>
+                            </details>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>📁 modules/</summary>
+                        <div class="tree-node">
+                            <span class="description">The Plugin System. All subclasses must implement the BaseAssetModule interface.</span>
+                            <details>
+                                <summary>📄 base.py</summary>
+                                <span class="class-info">[BaseAssetModule]</span>
+                                <div class="description">The Abstract Base Class defining the contract: asset_type, input_schema, and calculate_value.</div>
+                            </details>
+                            <details>
+                                <summary>📄 stock.py</summary>
+                                <span class="class-info">[StockModule]</span>
+                                <div class="description">Uses <em>yfinance</em> to fetch real-time market prices for ticker-based assets.</div>
+                            </details>
+                            <details>
+                                <summary>📄 crypto.py</summary>
+                                <span class="description">Handles cryptocurrency price fetching and metadata.</span>
+                            </details>
+                            <details>
+                                <summary>📄 liability.py</summary>
+                                <span class="description">Handles debt/liability tracking and value calculation.</span>
+                            </details>
+                            <details>
+                                <summary>📄 manual.py</summary>
+                                <span class="description">Provides manual entry/static value tracking for non-API assets.</span>
+                            </details>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>📁 models/</summary>
+                        <div class="tree-node">
+                            <span class="description">SQLModel/SQLAlchemy Data Models.</span>
+                            <details><summary>📄 models.py</summary><span class="description">Defines: User, Asset, Snapshot, and SnapshotDetail entities.</span></details>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>📁 db/</summary>
+                        <div class="tree-node">
+                            <span class="description">Database session and configuration logic.</span>
+                            <details><summary>📄 session.py</summary><span class="description">Provides SQLModel session factory and engine initialization.</span></details>
+                            <details><summary>📄 config.py</summary><span class="description">Pydantic BaseSettings for environment variables and system defaults.</span></details>
+                        </div>
+                    </details>
+                </div>
+            </details>
+
+            <!-- OTHER DIRECTORIES -->
+            <details>
+                <summary>📁 tests/</summary>
+                <div class="tree-node">
+                    <span class="description">Pytest suite for verifying business logic and data integrity.</span>
+                    <details><summary>📄 test_snapshot_flow.py</summary><span class="description">End-to-end test for the snapshot generation process.</span></details>
+                    <details><summary>📄 test_db_setup.py</summary><span class="description">Database initialization and seeding tests.</span></details>
+                </div>
+            </details>
+
+            <details>
+                <summary>📁 graphify-out/</summary>
+                <div class="tree-node">
+                    <span class="description">Outputs from graphify analysis.</span>
+                    <details><summary>📄 GRAPH_REPORT.md</summary><span class="description">High-level architectural overview and community analysis.</span></details>
+                    <details><summary>📄 graph.json</summary><span class="description">Raw graph structure (nodes and edges).</span></details>
+                </div>
+            </details>
+
+            <details>
+                <summary>📄 alembic.ini</summary>
+                <div class="description">Configuration for database migrations.</div>
+            </details>
+
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,343 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* ── Surfaces ──────────────────────────────────────── */
+    --bg-base:        #1a1a1a;
+    --bg-surface:     #222222;
+    --bg-elevated:    #2a2a2a;
+    --bg-input:       #2d2d2d;
+    --bg-sidebar:     #1e1e1e;
+
+    /* ── Glass ─────────────────────────────────────────── */
+    --glass-card:     rgba(255,255,255,0.04);
+    --glass-hover:    rgba(255,255,255,0.07);
+    --glass-border:   rgba(255,255,255,0.08);
+
+    /* ── Accent ────────────────────────────────────────── */
+    --green-primary:  #4ade80;
+    --green-dim:      #22c55e;
+    --green-txt:      #86efac;
+    --red-primary:    #f87171;
+    --red-txt:       #fca5a5;
+
+    --cat-blue:       #3b82f6;
+    --cat-cyan:       #67e8f9;
+    --cat-teal:       #2dd4bf;
+    --cat-purple:     #a855f7;
+    --cat-violet:     #818cf8;
+    --cat-red:        #f87171;
+
+    /* ── Semantic gain / loss (use these everywhere) ── */
+    --color-gain:     #6dcc96;
+    --color-loss:     #d4978f;
+
+    /* ── Text ──────────────────────────────────────────── */
+    --text-primary:   #f5f5f5;
+    --text-secondary: #a3a3a3;
+    --text-dimmed:    #6b7280;
+
+    /* ── Nav pill ──────────────────────────────────────── */
+    --pill-bg:          #242424;
+    --pill-border:      transparent;
+    --nav-active-bg:    #ffffff;
+    --nav-active-icon:  #000000;
+    --nav-inactive-icon:#606060;
+
+    /* ── Card borders ──────────────────────────────── */
+    --card-border: transparent;
+
+    /* ── Gain/loss chips ──────────────────────────── */
+    --chip-pos-bg:     rgba(82,192,122,0.10);
+    --chip-pos-text:   #6dcc96;
+    --chip-pos-border: rgba(82,192,122,0.22);
+    --chip-neg-bg:     rgba(195,120,110,0.10);
+    --chip-neg-text:   #d4978f;
+    --chip-neg-border: rgba(195,120,110,0.20);
+
+    /* ── Segmented control ────────────────────────── */
+    --segment-ctrl-bg: rgba(0,0,0,0.25);
+
+    /* ── Hero card (minimal elevated surface) ─────────── */
+    --hero-bg:     var(--bg-elevated);
+
+    /* ── Scrollbar ───────────────────────────────────── */
+    --scrollbar-track:        transparent;
+    --scrollbar-thumb:        rgba(255, 255, 255, 0.14);
+    --scrollbar-thumb-hover:  rgba(255, 255, 255, 0.24);
+    --scrollbar-thumb-active: rgba(74, 222, 128, 0.45);
+    --scrollbar-size:         8px;
+
+    --background: var(--bg-base);
+    --foreground: var(--text-primary);
+    --card: var(--glass-card);
+  }
+
+  /* ── Light mode overrides ──────────────────────────── */
+  :root.light {
+    --bg-base:        #f0efea;
+    --bg-surface:     #ffffff;
+    --bg-elevated:    #f5f4ef;
+    --bg-input:       #eeede8;
+    --bg-sidebar:     #f8f7f2;
+
+    --glass-card:     rgba(0,0,0,0.03);
+    --glass-hover:    rgba(0,0,0,0.04);
+    --glass-border:   rgba(0,0,0,0.09);
+
+    --text-primary:   #111111;
+    --text-secondary: #555555;
+    --text-dimmed:    #888888;
+
+    --pill-bg:           #ffffff;
+    --pill-border:       transparent;
+    --nav-active-bg:     #111111;
+    --nav-active-icon:   #ffffff;
+    --nav-inactive-icon: #888888;
+
+    --card-border: rgba(0,0,0,0.09);
+
+    --chip-pos-bg:     rgba(40,140,80,0.09);
+    --chip-pos-text:   #1a7a40;
+    --chip-pos-border: rgba(40,140,80,0.20);
+    --chip-neg-bg:     rgba(165,80,72,0.08);
+    --chip-neg-text:   #7a3030;
+    --chip-neg-border: rgba(165,80,72,0.18);
+
+    /* ── Semantic gain / loss (light mode) ─────────── */
+    --color-gain:     #1a7a40;
+    --color-loss:     #7a3030;
+
+    --segment-ctrl-bg: rgba(0,0,0,0.07);
+
+    --hero-bg:     var(--bg-elevated);
+
+    --scrollbar-track:        transparent;
+    --scrollbar-thumb:        rgba(0, 0, 0, 0.16);
+    --scrollbar-thumb-hover:  rgba(0, 0, 0, 0.28);
+    --scrollbar-thumb-active: rgba(26, 122, 64, 0.45);
+
+    --background: var(--bg-base);
+    --foreground: var(--text-primary);
+    --card: var(--glass-card);
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: "Inter", system-ui, sans-serif;
+    font-feature-settings: "ss01", "ss02", "ss03", "tnum";
+    transition: background-color 0.3s ease, color 0.2s ease;
+  }
+
+  * {
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  /* App-wide scrollbars — thin, glassy, theme-aware (WebKit/Blink) */
+  *::-webkit-scrollbar {
+    width: var(--scrollbar-size);
+    height: var(--scrollbar-size);
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    transition: background-color 0.2s ease;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+  }
+
+  *::-webkit-scrollbar-thumb:active {
+    background-color: var(--scrollbar-thumb-active);
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar,
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .no-scrollbar,
+  .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--shimmer-base)  0%,
+      var(--shimmer-highlight) 50%,
+      var(--shimmer-base)  100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s ease-in-out infinite;
+    border-radius: 0.375rem;
+  }
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+:root {
+  --shimmer-base:      rgba(255,255,255,0.04);
+  --shimmer-highlight: rgba(255,255,255,0.09);
+}
+:root.light {
+  --shimmer-base:      rgba(0,0,0,0.05);
+  --shimmer-highlight: rgba(0,0,0,0.10);
+}
+
+@layer components {
+  /* Primary glass card — theme-aware */
+  .finance-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--card-border);
+    border-radius: 1rem;
+    backdrop-filter: blur(20px);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .finance-card-elevated {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--card-border);
+    border-radius: 0.75rem;
+    transition: background-color 0.3s ease;
+  }
+
+  /* Legacy compat */
+  .glass-card {
+    backdrop-filter: blur(16px);
+    border-color: var(--card-border);
+    background-color: var(--card);
+    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.1);
+  }
+
+  .bento-tile {
+    backdrop-filter: blur(16px);
+    border-color: var(--card-border);
+    background-color: var(--card);
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+  }
+
+  /* Change badges */
+  .badge-positive {
+    background-color: rgba(82,192,122,0.10);
+    color: #6dcc96;
+    border: 1px solid rgba(82,192,122,0.22);
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .badge-negative {
+    background-color: rgba(195,120,110,0.10);
+    color: #d4978f;
+    border: 1px solid rgba(195,120,110,0.20);
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .text-glow-emerald { text-shadow: 0 0 10px rgba(16,185,129,0.5); }
+  .text-glow-ruby    { text-shadow: 0 0 10px rgba(239,68,68,0.5);  }
+
+  /* Analytics — interactive tiles & cards */
+  .analytics-stat-tile {
+    background-color: var(--bg-input);
+    border: 1px solid transparent;
+    border-radius: 0.75rem;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .analytics-stat-tile:hover {
+    background-color: var(--bg-elevated);
+    border-color: var(--glass-border);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  .analytics-link-card {
+    transition:
+      border-color 0.2s ease,
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .analytics-link-card:hover {
+    border-color: var(--glass-border);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    background-color: var(--bg-elevated);
+  }
+
+  .analytics-period-btn {
+    transition: color 0.15s ease, opacity 0.15s ease;
+  }
+
+  .analytics-period-btn:not([data-active='true']):hover {
+    color: var(--text-secondary);
+    opacity: 0.9;
+  }
+}
+
+/* Recharts hover polish */
+.recharts-tooltip-wrapper {
+  outline: none !important;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.recharts-bar-rectangle,
+.recharts-area-area,
+.recharts-line-curve {
+  transition: opacity 0.15s ease, filter 0.15s ease;
+}
+
+.recharts-active-bar {
+  filter: brightness(1.12);
+}
+
+:root.light .recharts-active-bar {
+  filter: brightness(0.95);
+}
+
+/* ── Light mode text-color overrides (unlayered = beats utilities) ── */
+:root.light .text-white        { color: #111111; }
+:root.light .text-neutral-200  { color: #333333; }
+:root.light .text-neutral-300  { color: #444444; }
+:root.light .text-neutral-400  { color: #555555; }
+:root.light .text-neutral-500  { color: #666666; }
+:root.light .text-neutral-600  { color: #888888; }
+:root.light .text-neutral-700  { color: #aaaaaa; }
+
+/* bg overrides for structural elements */
+:root.light .bg-neutral-800   { background-color: #e5e5e5; }
+:root.light .border-white\/10 { border-color: rgba(0,0,0,0.1); }
+:root.light .bg-white\/5      { background-color: rgba(0,0,0,0.04); }
